@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trần Hoàng Sơn | Game Developer</title>
+<meta name="description" content="Portfolio of Trần Hoàng Sơn, a game developer in Hà Nội. Three years at Gameloft on Asphalt Xtreme Premium Netflix, plus personal projects in Cocos Creator and Godot.">
+<meta property="og:title" content="Trần Hoàng Sơn | Game Developer">
+<meta property="og:description" content="Gameplay programmer with three years at Gameloft Hanoi. C++, Java, Objective-C, PHP. Unity, Unreal Engine 5, Godot, Cocos Creator.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --ground:#E9EEF6;
+  --band:#DDE5F2;
+  --surface:#FFFFFF;
+  --chip:#F1F5FB;
+  --ink:#0E1726;
+  --muted:#4B5870;
+  --line:#C9D3E3;
+  --accent:#2A4BFF;
+  --accent-dark:#1A33C4;
+  --soft:#8FA4FF;
+  --night-line:#26334A;
+  --night-muted:#A9B6CC;
+  --gut:clamp(16px,4vw,48px);
+  --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-dark)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,ul,figure{margin:0}
+.wrap{max-width:calc(1120px + 2 * var(--gut));margin:0 auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* nav */
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:28px}
+.nav .mono{font-size:14px}
+.nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--accent);text-decoration:underline}
+
+/* hero */
+.hero{padding-block:40px 56px}
+.eyebrow{font-size:13px;color:var(--muted)}
+.hero h1{margin-top:16px;font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,120px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.hero-row{margin-top:40px;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
+.hero-row>*{flex:1 1 440px;min-width:0}
+.lede{font-size:20px}
+.actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--accent)}
+.btn-main{background:var(--accent);color:#fff}
+.btn-main:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.map{display:block;width:100%;height:auto;aspect-ratio:1.94;object-fit:cover;border:2px solid var(--ink);background:var(--ink)}
+figcaption{margin-top:12px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+
+/* facts strip */
+.facts{display:flex;flex-wrap:wrap;gap:24px 48px;padding-block:28px;border-block:1px solid var(--line)}
+.facts>div{flex:1 1 200px;min-width:0}
+.facts strong{display:block;font-family:var(--display);font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.facts span{font-size:15px;line-height:1.5;color:var(--muted)}
+
+/* sections */
+section{padding-block:64px}
+.band{background:var(--band)}
+.split{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
+.side{flex:0 0 240px;min-width:0}
+.main{flex:1 1 520px;min-width:0}
+h2{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.side p{margin-top:12px;font-size:16px;line-height:1.55;color:var(--muted)}
+h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
+.label{font-size:13px;color:var(--muted)}
+
+/* experience */
+.job h3{font-size:28px}
+.job .role{margin-top:4px;font-size:18px;color:var(--muted)}
+.job .role strong{color:var(--ink);font-weight:600}
+.cols{margin-top:32px;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.cols>div{flex:1 1 280px;min-width:0}
+.cols .label{margin-bottom:12px}
+ul.pts{padding-left:20px;display:flex;flex-direction:column;gap:10px}
+ul.pts li::marker{color:var(--accent)}
+
+/* engines */
+.engines{display:flex;flex-wrap:wrap;gap:20px}
+.engine{flex:1 1 300px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
+.engine h3{font-size:26px}
+.engine p{margin-top:12px;font-size:16px;line-height:1.55}
+.tag{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tag-dark{background:var(--ink);color:#fff;padding:2px 10px}
+
+/* projects */
+.projects{display:flex;flex-direction:column;gap:24px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:36px;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.project-body{flex:1 1 320px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);border:1px solid var(--line);padding:3px 10px}
+.project h3{margin-top:14px;font-weight:800;font-size:36px;line-height:1.1;letter-spacing:-.02em}
+.project p{margin-top:14px}
+.links{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;overflow-wrap:anywhere}
+.stats{flex:0 0 200px;background:var(--ground);padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+.stats strong{display:block;font-family:var(--display);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.stats span{font-size:15px;line-height:1.4;color:var(--muted)}
+.shot{display:block;width:100%;height:auto;margin-top:20px;border:1px solid var(--line)}
+.gallery{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 16px;padding-top:32px;border-top:1px solid var(--line)}
+.gallery figure{min-width:0}
+.gallery a{display:block;border:1px solid var(--line);background:var(--ink)}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1.94;object-fit:cover}
+.gallery figcaption{margin-top:8px;font-family:var(--body);font-weight:400;font-size:14px;line-height:1.45;letter-spacing:0;color:var(--muted)}
+.lede{max-width:44rem}
+.dev{flex:0 0 100%;min-width:0;padding-top:32px;border-top:1px solid var(--line)}
+.dev-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.dev h4{margin:0;font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.dev p{margin-top:8px;max-width:46rem;font-size:16px;line-height:1.55;color:var(--muted)}
+.dev .gallery{border-top:0;padding-top:0;margin-top:20px}
+.dev .gallery img{aspect-ratio:auto}
+.gallery-auto img{aspect-ratio:auto}
+
+/* contact */
+.contact{background:var(--ink);color:#F3F6FB;padding-block:72px 40px}
+.contact h2{color:#fff}
+.contact-list{list-style:none;padding:0;border-top:1px solid var(--night-line)}
+.contact-list li{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding-block:16px;border-bottom:1px solid var(--night-line)}
+.contact-list .mono{flex:0 0 120px;font-size:13px;color:var(--night-muted)}
+.contact-list .val{font-family:var(--display);font-weight:600;font-size:clamp(20px,3vw,28px);line-height:1.3;overflow-wrap:anywhere}
+.contact a{color:var(--soft)}
+.contact a:hover{color:#fff}
+.contact a:focus-visible{outline-color:#fff}
+.foot{margin-top:56px;font-size:12px;letter-spacing:.06em;color:var(--night-muted)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <span class="mono">Portfolio</span>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#engines">Engines</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow mono">Game developer · Hà Nội</p>
+      <h1>Trần Hoàng Sơn</h1>
+      <div class="hero-row">
+        <div>
+          <p class="lede">Three years at Gameloft Hanoi building gameplay for Asphalt Xtreme Premium Netflix. C++ on the core, native Java on Android, Objective-C on iOS, PHP behind the online services. Outside work I prototype in Unity, Unreal Engine 5, Godot and Cocos Creator.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="#projects">See projects</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="facts">
+      <div><strong>3 years</strong><span>at Gameloft Hanoi</span></div>
+      <div><strong>4 engines</strong><span>Unity, Unreal 5, Godot, Cocos</span></div>
+      <div><strong>2 game jams</strong><span>Global Game Jam, one award</span></div>
+      <div><strong>iOS + Android</strong><span>bug fixes and release support</span></div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="wrap split">
+      <div class="side"><h2>Experience</h2></div>
+      <div class="main job">
+        <div class="row">
+          <h3>Gameloft Hanoi</h3>
+          <span class="label mono">Jul 2023 – Oct 2026</span>
+        </div>
+        <p class="role"><strong>Game Developer</strong> on Asphalt Xtreme Premium Netflix, a mobile racing game.</p>
+        <div class="cols">
+          <div>
+            <p class="label mono">Responsibilities</p>
+            <ul class="pts">
+              <li>Implement gameplay features for a mobile racing game.</li>
+              <li>Fix bugs and support releases to keep the game stable on iOS and Android.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="label mono">Stack and skills</p>
+            <ul class="pts">
+              <li>C++ for game logic and server code, with native bridges to Java on Android and Objective-C on iOS.</li>
+              <li>PHP for backend and online services.</li>
+              <li>Multiplayer game modes.</li>
+              <li>Quick to adapt to proprietary in-house engines and tech.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="engines" class="band">
+    <div class="wrap split">
+      <div class="side">
+        <h2>Engines</h2>
+        <p>Four engines used outside the in-house tech at work.</p>
+      </div>
+      <div class="main engines">
+        <div class="engine">
+          <div class="row"><h3>Unity</h3><span class="tag">Team of 3</span></div>
+          <p>A vampire survivor-style game built during an internal company game jam.</p>
+        </div>
+        <div class="engine">
+          <div class="row"><h3>Unreal Engine 5</h3><span class="tag">Solo</span></div>
+          <p>Finished company training, then built a top-down shooter on my own.</p>
+        </div>
+        <div class="engine">
+          <div class="row"><h3>Godot</h3><span class="tag tag-dark">Award</span></div>
+          <p>Two Global Game Jams in a team of 5 as the gameplay programmer, with one award.</p>
+        </div>
+        <div class="engine">
+          <div class="row"><h3>Cocos</h3><span class="tag">Pixel style</span></div>
+          <p>A pixel-style tower defence game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap split">
+      <div class="side">
+        <h2>Projects</h2>
+        <p>Two personal projects, each with a GitHub repository.</p>
+      </div>
+      <div class="main projects">
+
+        <article class="project">
+          <div class="project-body">
+            <div class="chips"><span class="chip">Cocos Creator 3.8</span><span class="chip">TypeScript</span></div>
+            <h3>Castle Defence</h3>
+            <p>A 2D strategy game that combines castle building and tower defense. It has a resource economy, three tower types, a hero recruitment system and a research tree.</p>
+            <div class="links">
+              <a href="https://github.com/sonksnb1122/CastleDefence">github.com/sonksnb1122/CastleDefence</a>
+              <a href="https://drive.google.com/drive/folders/15IWJf0NY1LbKzWitaf19cV2dwojPjyHZ?usp=drive_link" target="_blank" rel="noopener">Demo videos on Google Drive</a>
+            </div>
+          </div>
+          <div class="stats">
+            <div><strong>27</strong><span>heroes to recruit</span></div>
+            <div><strong>3</strong><span>tower types</span></div>
+          </div>
+          <div class="gallery">
+            <figure>
+              <a href="images/castle-defence-1-defense-area.webp" target="_blank" rel="noopener"><img src="images/castle-defence-1-defense-area.webp" width="1604" height="825" loading="lazy" alt="Castle Defence tutorial highlighting the defense area, where towers are built to the left of the wall"></a>
+              <figcaption>Defense area: towers are built left of the wall.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/castle-defence-3-wave.webp" target="_blank" rel="noopener"><img src="images/castle-defence-3-wave.webp" width="1591" height="820" loading="lazy" alt="Combat at wave 160 as a large group of enemies and bosses approaches the wall"></a>
+              <figcaption>A larger enemy group closing in on the wall.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/castle-defence-4-battle-summary.webp" target="_blank" rel="noopener"><img src="images/castle-defence-4-battle-summary.webp" width="1593" height="828" loading="lazy" alt="Battle summary after wave 160 showing damage, share and hit rate for each tower type"></a>
+              <figcaption>Battle summary: damage, share and hit rate per tower.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/castle-defence-5-heroes.webp" target="_blank" rel="noopener"><img src="images/castle-defence-5-heroes.webp" width="1596" height="815" loading="lazy" alt="Hero screen listing 12 owned heroes and 15 not yet recruited, each with skills and bonuses"></a>
+              <figcaption>Hero roster: 12 recruited, 15 still to recruit.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/castle-defence-6-base.webp" target="_blank" rel="noopener"><img src="images/castle-defence-6-base.webp" width="1592" height="827" loading="lazy" alt="Base screen at level 3 of 3 showing wave production, kingdom capacity and hero buffs"></a>
+              <figcaption>Base at max level, with hero buffs and wave production.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/castle-defence-7-research-tree.webp" target="_blank" rel="noopener"><img src="images/castle-defence-7-research-tree.webp" width="1598" height="824" loading="lazy" alt="Research tree screen with tabs for Offense, Economy, Fortification, Tower Effects, Heroes and Curses, showing branching upgrade paths across tiers"></a>
+              <figcaption>Research tree: six branches, from Offense to Curses.</figcaption>
+            </figure>
+          </div>
+          <div class="dev">
+            <div class="dev-head"><h4>In development</h4><span class="chip">Placeholder art and mockups</span></div>
+            <p>New features currently in progress: a 6-star hero upgrade, deploying heroes into towers and buildings, equipment sets, and gemstones that can be merged. These screens use placeholder art and mockup layouts, and the in-game text is in Vietnamese.</p>
+            <div class="gallery">
+            <figure>
+              <a href="images/dev-1-hero-upgrade.webp" target="_blank" rel="noopener"><img src="images/dev-1-hero-upgrade.webp" width="1024" height="576" loading="lazy" alt="Hero upgrade screen from 5 stars to 6 stars, with new unlocks and material costs"></a>
+              <figcaption>Hero upgrade from 5 to 6 stars, with new unlocks and material costs.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/dev-2-hero-deploy.webp" target="_blank" rel="noopener"><img src="images/dev-2-hero-deploy.webp" width="1024" height="576" loading="lazy" alt="Screen for deploying a hero into a tower or building, listing the effects that apply there"></a>
+              <figcaption>Deploying a hero into a tower or building, where its gear takes effect.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/dev-3-equipment.webp" target="_blank" rel="noopener"><img src="images/dev-3-equipment.webp" width="1024" height="576" loading="lazy" alt="Equipment inventory with item categories, an item set bonus and a crafting recipe"></a>
+              <figcaption>Equipment inventory with item sets and a crafting recipe.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/dev-4-gemstones.webp" target="_blank" rel="noopener"><img src="images/dev-4-gemstones.webp" width="1024" height="576" loading="lazy" alt="Gemstone inventory sorted by gem type and quality, with awakening stats for the selected gem"></a>
+              <figcaption>Gemstone inventory, sorted by type and quality.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/dev-5-gem-merge.webp" target="_blank" rel="noopener"><img src="images/dev-5-gem-merge.webp" width="1024" height="576" loading="lazy" alt="Gem merge screen combining two gems of the same quality into a higher quality gem"></a>
+              <figcaption>Merging two gems of the same quality into a higher one.</figcaption>
+            </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-body">
+            <div class="chips"><span class="chip">Godot</span><span class="chip">GDScript</span></div>
+            <h3>Multiplayer Demo</h3>
+            <p>A real-time 3D team battle game for up to 4 players over LAN. Rooms are discovered automatically, and each hero has its own skills and status effects.</p>
+            <div class="links">
+              <a href="https://github.com/sonksnb1122/MultiplayerDemo">github.com/sonksnb1122/MultiplayerDemo</a>
+              <a href="https://drive.google.com/drive/folders/1mk7uXzu9hSir7_E0g8zvv80J2QTOuzMQ?usp=drive_link" target="_blank" rel="noopener">Demo videos on Google Drive</a>
+            </div>
+          </div>
+          <div class="stats">
+            <div><strong>4</strong><span>players over LAN</span></div>
+            <div><strong>3D</strong><span>real-time team battle</span></div>
+          </div>
+          <div class="gallery gallery-auto">
+            <figure>
+              <a href="images/multiplayer-1-lobby.webp" target="_blank" rel="noopener"><img src="images/multiplayer-1-lobby.webp" width="1600" height="862" loading="lazy" alt="Lobby screen shown on host and client, with match settings for length, score to win, bots and bot difficulty"></a>
+              <figcaption>Lobby: the host sets match length, score to win and bots.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/multiplayer-2-hero-select.webp" target="_blank" rel="noopener"><img src="images/multiplayer-2-hero-select.webp" width="1600" height="858" loading="lazy" alt="Hero select screen on two clients showing the Ranger and Rogue with their stats and five skills each"></a>
+              <figcaption>Hero select: stats and five skills per hero, with Lock and Random.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/multiplayer-3-combat.webp" target="_blank" rel="noopener"><img src="images/multiplayer-3-combat.webp" width="1600" height="856" loading="lazy" alt="Two clients in the same match during combat, showing slowed, poisoned, rage and stunned status effects and skill cooldowns"></a>
+              <figcaption>Two clients in one match, with status effects and skill cooldowns.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/multiplayer-4-respawn.webp" target="_blank" rel="noopener"><img src="images/multiplayer-4-respawn.webp" width="962" height="596" loading="lazy" alt="Mage during a respawn countdown, with the score, contested zone indicator, kill feed and minimap"></a>
+              <figcaption>Score, contested zone, kill feed, minimap and respawn timer.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/multiplayer-5-results.webp" target="_blank" rel="noopener"><img src="images/multiplayer-5-results.webp" width="1600" height="853" loading="lazy" alt="Match result screens, Victory on the host and Defeat on the client, with a kills, deaths, assists and damage table"></a>
+              <figcaption>Results: Victory and Defeat, with K / D / A and damage per player.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="band">
+    <div class="wrap split">
+      <div class="side"><h2>Education</h2></div>
+      <div class="main">
+        <div class="row">
+          <h3 style="font-size:26px">VNU University of Engineering and Technology</h3>
+          <span class="label mono">2019 – 2023</span>
+        </div>
+        <p class="muted" style="margin-top:6px;font-size:18px">Bachelor's degree in Electronics and Communications Engineering.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <div class="split">
+      <div class="side"><h2>Contact</h2></div>
+      <ul class="main contact-list">
+        <li><span class="mono">Email</span><a class="val" href="mailto:sonksnb1122@gmail.com">sonksnb1122@gmail.com</a></li>
+        <li><span class="mono">Phone</span><span class="val">0366208421</span></li>
+        <li><span class="mono">Location</span><span class="val">Đống Đa, Hà Nội</span></li>
+        <li><span class="mono">GitHub</span><a class="val" href="https://github.com/sonksnb1122">github.com/sonksnb1122</a></li>
+      </ul>
+    </div>
+    <p class="foot mono">Trần Hoàng Sơn · Game developer · Hà Nội</p>
+  </div>
+</footer>
+
+</body>
+</html>
