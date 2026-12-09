@@ -26,7 +26,7 @@
   --soft:#8FA4FF;
   --night-line:#26334A;
   --night-muted:#A9B6CC;
-  --gut:clamp(16px,4vw,48px);
+  --gut:clamp(16px,2.5vw,32px);
   --display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -39,7 +39,7 @@ a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-dark)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 h1,h2,h3,p,ul,figure{margin:0}
-.wrap{max-width:calc(1120px + 2 * var(--gut));margin:0 auto;padding-inline:var(--gut)}
+.wrap{max-width:calc(1480px + 2 * var(--gut));margin:0 auto;padding-inline:var(--gut)}
 .mono{font-family:var(--mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .muted{color:var(--muted)}
 
@@ -75,8 +75,11 @@ figcaption{margin-top:12px;font-family:var(--mono);font-weight:500;font-size:12p
 /* sections */
 section{padding-block:64px}
 .band{background:var(--band)}
-.split{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
-.side{flex:0 0 240px;min-width:0}
+.split{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.side{flex:0 0 200px;min-width:0}
+#projects .side{flex:0 0 100%}
+#projects .side p{max-width:46rem}
+#projects .main{flex:0 0 100%}
 .main{flex:1 1 520px;min-width:0}
 h2{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.02em}
 .side p{margin-top:12px;font-size:16px;line-height:1.55;color:var(--muted)}
@@ -95,8 +98,9 @@ ul.pts{padding-left:20px;display:flex;flex-direction:column;gap:10px}
 ul.pts li::marker{color:var(--accent)}
 
 /* engines */
-.engines{display:flex;flex-wrap:wrap;gap:20px}
-.engine{flex:1 1 300px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
+.engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:640px){.engines{grid-template-columns:1fr}}
+.engine{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px}
 .engine h3{font-size:26px}
 .engine p{margin-top:12px;font-size:16px;line-height:1.55}
 .tag{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -104,7 +108,7 @@ ul.pts li::marker{color:var(--accent)}
 
 /* projects */
 .projects{display:flex;flex-direction:column;gap:24px}
-.project{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:36px;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:32px;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
 .project-body{flex:1 1 320px;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);border:1px solid var(--line);padding:3px 10px}
@@ -115,7 +119,7 @@ ul.pts li::marker{color:var(--accent)}
 .stats strong{display:block;font-family:var(--display);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.03em;color:var(--accent)}
 .stats span{font-size:15px;line-height:1.4;color:var(--muted)}
 .shot{display:block;width:100%;height:auto;margin-top:20px;border:1px solid var(--line)}
-.gallery{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 16px;padding-top:32px;border-top:1px solid var(--line)}
+.gallery{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px 16px;padding-top:32px;border-top:1px solid var(--line)}
 .gallery figure{min-width:0}
 .gallery a{display:block;border:1px solid var(--line);background:var(--ink)}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:1.94;object-fit:cover}
@@ -261,7 +265,7 @@ ul.pts li::marker{color:var(--accent)}
           </div>
           <div class="stats">
             <div><strong>27</strong><span>heroes to recruit</span></div>
-            <div><strong>5</strong><span>tower types</span></div>
+            <div><strong>3</strong><span>tower types</span></div>
           </div>
           <div class="gallery">
             <figure>
